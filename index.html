@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZentroWeb</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="spinner"></div>
+      <img
+        src="https://cdn.discordapp.com/attachments/1581282531968290956/1581928749694320734/Zentrooo.png?ex=6b20e574&is=6b1f93f4&hm=4435f5f77114f0e218d8b21ff9a913383aa22a2210cad31e753558c9f0173a63&"
+        alt="Zentro Loading"
+        class="preloader-logo"
+      />
+    </div>
+  </div>
+
+  <img
+    src="https://cdn.discordapp.com/attachments/1581282531968290956/1581928749694320734/Zentrooo.png?ex=6b20e574&is=6b1f93f4&hm=4435f5f77114f0e218d8b21ff9a913383aa22a2210cad31e753558c9f0173a63&"
+    alt="Zentro.img"
+    class="product-img"
+  />
+  <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
+  <div class="text">
+    <h1>MEMBER LIST</h1>
+  </div>
+
+  <!-- การ์ดหัวหน้า (เหลือไว้ใบเดียวและรองรับการแก้ไข) -->
+  <div class="leader-row">
+    <div class="card-member" data-leader="true">
+      <img
+        src="https://cdn.discordapp.com/attachments/1581939590187720824/1581939611385466880/image.png?ex=6b20ef92&is=6b1f9e12&hm=fd5ad38e185a2bd9f02ed5c78fddd8a313ab3cb8160461ffbdb9d82ad8a569f9&"
+        alt="รูปหัวหน้า"
+        class="card-img"
+      />
+      <div class="text-card"><h2 data-field="role">HEADZENTRO</h2></div>
+      <div class="text-card1"><h2>User:</h2></div>
+      <div class="text-card2"><h2 data-field="user">SKTHHZ</h2></div>
+      <div class="bird-card3"><h2 data-field="ic">IC:Khminz</h2></div>
+      <img
+        src="https://cdn-icons-png.flaticon.com/512/2111/2111370.png"
+        alt="Discord"
+        class="dc-icon"
+      />
+    </div>
+  </div>
+
+  <!-- ปุ่มจัดการโหมดแก้ไข -->
+  <div class="toolbar">
+    <button id="toggle-edit-btn" type="button">โหมดแก้ไข: ปิด</button>
+    <button id="add-member-btn" type="button">+ เพิ่มสมาชิก</button>
+    <button id="export-btn" type="button">ก๊อปข้อมูล (JSON)</button>
+    <button id="reset-btn" type="button">รีเซ็ต</button>
+    <button id="remove-last-member-btn" type="button">- ลบใบล่าสุด</button>
+  </div>
+
+  <div id="member-list" class="member-row"></div>
+
+  <audio
+    id="bgm-audio"
+    src="./tokyo-drift.mp3"
+    autoplay
+    loop
+    preload="auto"
+  ></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>

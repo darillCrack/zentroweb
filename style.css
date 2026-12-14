@@ -1,0 +1,372 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --beat: 0;
+}
+
+body {
+  position: relative;
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #000000, #1a1a1a, #000000);
+  color: #ffffff;
+  overflow-x: hidden;
+  padding-bottom: 60px;
+}
+
+.product-img {
+  display: block;
+  margin: 24px auto 10px auto;
+  width: 240px;
+  max-width: 90%;
+  filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.35));
+}
+
+.text {
+  margin: 10px auto 28px auto;
+  text-align: center;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.7),
+               0 0 24px rgba(255, 255, 255, 0.35);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin: 10px auto 12px auto;
+}
+
+.toolbar button {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.toolbar button.active {
+  background: #ffffff;
+  color: #000000;
+  font-weight: bold;
+}
+
+.style-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 13px;
+}
+
+.leader-row {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.member-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 40px;
+  width: 100%;
+  max-width: 1720px;
+  margin: 20px auto 0 auto;
+}
+
+.card-member {
+  width: 390px;
+  max-width: 92%;
+  height: 155px;
+  padding: 16px 20px;
+  background: linear-gradient(135deg, rgb(8, 8, 8), rgb(0, 0, 0));
+  border: 1px solid rgb(104, 104, 104);
+  border-radius: 13px;
+  box-shadow: 0 0 16px rgb(0, 0, 0),
+              0 0 36px rgba(0, 0, 0, 0.267);
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+}
+
+.card-img {
+  display: block;
+  width: 110px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin: 6px 0;
+}
+
+.text-card h2,
+.text-card1 h2,
+.text-card2 h2,
+.bird-card3 h2 {
+  margin: 0;
+}
+
+.text-card {
+  position: relative;
+  top: -112px;
+  left: 126px;
+  font-size: 18px;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.7),
+               0 0 24px rgba(255, 255, 255, 0.35);
+}
+
+.text-card1 {
+  position: relative;
+  top: -102px;
+  left: 126px;
+  font-size: 16px;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.7),
+               0 0 24px rgba(255, 255, 255, 0.35);
+}
+
+.text-card2 {
+  position: relative;
+  top: -128px;
+  left: 190px;
+  font-size: 13px;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.7),
+               0 0 24px rgba(255, 255, 255, 0.35);
+}
+
+.bird-card3 {
+  position: relative;
+  top: -114px;
+  left: 126px;
+  font-size: 18px;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.7),
+               0 0 24px rgba(255, 255, 255, 0.35);
+}
+
+.editable-text {
+  outline: 1px dashed rgba(255, 255, 255, 0.7);
+  border-radius: 4px;
+  padding: 0 4px;
+}
+
+.editable-img {
+  cursor: pointer;
+  outline: 2px dashed rgba(255, 255, 255, 0.85);
+}
+
+h2[data-field].is-picked {
+  outline: 1px dashed #ffd400;
+  outline-offset: 2px;
+}
+
+.delete-card-btn {
+  display: none;
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 5;
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 90, 90, 0.8);
+  background: rgba(180, 20, 20, 0.75);
+  color: #ffffff;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.card-member.is-editing .delete-card-btn {
+  display: inline-block;
+}
+
+@property --rx {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@property --ry {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.card-member {
+  --x: 50%;
+  --y: 50%;
+  --glow-alpha: 0;
+  --rx: 0deg;
+  --ry: 0deg;
+  transform-style: preserve-3d;
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  background:
+    radial-gradient(
+      190px circle at var(--x) var(--y),
+      rgba(255, 255, 255, var(--glow-alpha)),
+      transparent 70%
+    ),
+    linear-gradient(170deg, rgb(18, 18, 21), rgb(8, 8, 10));
+  background-color: rgb(10, 10, 12);
+  transition: transform 0.25s ease, --rx 0.25s ease, --ry 0.25s ease, --glow-alpha 0.2s ease, border-color 0.2s ease;
+}
+
+.card-member:hover {
+  --glow-alpha: 0.22;
+  transition: transform 0.08s ease-out, --rx 0.08s ease-out, --ry 0.08s ease-out, --glow-alpha 0.2s ease, border-color 0.2s ease;
+}
+
+.dc-icon {
+  position: absolute !important;
+  right: 12px !important;
+  bottom: 12px !important;
+  left: auto !important;
+  top: auto !important;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: rgba(0, 0, 0, 0.55);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.25);
+  z-index: 6 !important;
+}
+
+.editable-dc {
+  cursor: pointer;
+  outline: 1.5px dashed rgba(255, 255, 255, 0.85);
+  outline-offset: 2px;
+}
+
+/* จุดไฟตรงกลางเต้นตามจังหวะเพลง */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 255, 255, 0.38) 0%,
+    rgba(255, 255, 255, 0.14) 17%,
+    transparent 34%
+  );
+  opacity: calc(0.10 + var(--beat) * 0.85);
+  transform: scale(calc(0.92 + var(--beat) * 0.28));
+  filter: blur(calc(12px + var(--beat) * 10px));
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 45ms linear, transform 45ms linear, filter 45ms linear;
+}
+
+/* โลโก้พื้นหลัง */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("https://cdn.discordapp.com/attachments/1581282531968290956/1581928749694320734/Zentrooo.png?ex=6b20e574&is=6b1f93f4&hm=4435f5f77114f0e218d8b21ff9a913383aa22a2210cad31e753558c9f0173a63&");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: min(100vw, 1200px);
+  opacity: 0.08;
+  filter: grayscale(100%) contrast(1.1);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* เนื้อหาหลักอยู่บนสุด */
+body > *:not(#cursor-glow):not(script):not(audio) {
+  position: relative;
+  z-index: 3;
+}
+
+/* Stagger ให้การ์ดรายชื่อทยอยเลื่อนลงมาทีละใบแบบช้า ๆ */
+@keyframes cardStaggerIn {
+  0% {
+    opacity: 0;
+    translate: 0 -28px;
+  }
+  100% {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.member-row .card-member {
+  opacity: 0;
+  animation: cardStaggerIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(var(--i, 0) * 140ms);
+}
+
+.member-row .card-member.is-static {
+  opacity: 1;
+  animation: none;
+}
+
+/* บังคับพื้นหลังการ์ดให้เข้มทึบ ไม่ให้โลโก้หรือแสงพื้นหลังทะลุเข้ามา */
+.card-member {
+  background:
+    radial-gradient(
+      190px circle at var(--x, 50%) var(--y, 50%),
+      rgba(255, 255, 255, var(--glow-alpha, 0)),
+      transparent 70%
+    ),
+    linear-gradient(170deg, rgb(18, 18, 21), rgb(8, 8, 10)) !important;
+  background-color: rgb(10, 10, 12) !important;
+}
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, #161616 0%, #050505 100%);
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.preloader.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.spinner {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.16);
+  border-top-color: #ffffff;
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.45);
+  animation: spinRing 0.8s linear infinite;
+}
+
+.preloader-logo {
+  width: 150px;
+  max-width: 60vw;
+  opacity: 0.9;
+  filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.35));
+}
+
+@keyframes spinRing {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.toolbar {
+  display: none;
+}
